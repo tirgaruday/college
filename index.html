@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel College of Arts & Science</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 60, 114, 0.8), rgba(42, 82, 152, 0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f0f0f0" width="1200" height="600"/><text x="600" y="300" font-size="100" fill="%23ccc" text-anchor="middle">Campus</text></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 8rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: #ff6b35;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: #ff5520;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1e3c72;
+        }
+
+        /* Courses */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .course-card h3 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+
+        /* Admission Form */
+        .admission-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 200px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #999;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        /* Faculty */
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .faculty-card {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .faculty-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        /* Contact */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-card {
+            text-align: center;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .contact-card h3 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Hidden sections */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #1e3c72;
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+
+        .success-message {
+            display: none;
+            background: #4caf50;
+            color: white;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">🎓 Excel College</div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" onclick="showSection('home')">Home</a></li>
+                <li><a href="#" onclick="showSection('about')">About</a></li>
+                <li><a href="#" onclick="showSection('courses')">Courses</a></li>
+                <li><a href="#" onclick="showSection('admission')">Admission</a></li>
+                <li><a href="#" onclick="showSection('gallery')">Gallery</a></li>
+                <li><a href="#" onclick="showSection('faculty')">Faculty</a></li>
+                <li><a href="#" onclick="showSection('contact')">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <div id="home" class="section active">
+        <div class="hero">
+            <h1>Welcome to Excel College</h1>
+            <p>Empowering Minds, Shaping Futures</p>
+            <a href="#" onclick="showSection('admission')" class="btn">Apply Now</a>
+        </div>
+
+        <section>
+            <h2>Why Choose Us?</h2>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <h3>📚 Quality Education</h3>
+                    <p>Expert faculty with years of experience providing world-class education and mentorship.</p>
+                </div>
+                <div class="course-card">
+                    <h3>🏆 100% Placement</h3>
+                    <p>Strong industry connections ensuring excellent placement opportunities for our students.</p>
+                </div>
+                <div class="course-card">
+                    <h3>🌟 Modern Infrastructure</h3>
+                    <p>State-of-the-art facilities including smart classrooms, labs, and sports facilities.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Section -->
+    <div id="about" class="section">
+        <section>
+            <h2>About Our College</h2>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
+                    Established in 2005, Excel College of Arts & Science has been at the forefront of quality education. 
+                    We are committed to nurturing young minds and preparing them for successful careers.
+                </p>
+                <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
+                    Our institution boasts a team of highly qualified faculty members, modern infrastructure, and a 
+                    student-centric approach to learning. We offer undergraduate and postgraduate programs across 
+                    various disciplines.
+                </p>
+                <div class="courses-grid" style="margin-top: 3rem;">
+                    <div class="course-card">
+                        <h3>Our Mission</h3>
+                        <p>To provide quality education that transforms students into responsible citizens and future leaders.</p>
+                    </div>
+                    <div class="course-card">
+                        <h3>Our Vision</h3>
+                        <p>To be recognized as a premier institution fostering excellence in education and research.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Courses Section -->
+    <div id="courses" class="section">
+        <section>
+            <h2>Our Courses</h2>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <h3>Bachelor of Arts (BA)</h3>
+                    <p><strong>Duration:</strong> 3 Years</p>
+                    <p><strong>Subjects:</strong> English, History, Political Science, Economics, Psychology</p>
+                    <p><strong>Fee:</strong> ₹25,000/year</p>
+                </div>
+                <div class="course-card">
+                    <h3>Bachelor of Science (BSc)</h3>
+                    <p><strong>Duration:</strong> 3 Years</p>
+                    <p><strong>Subjects:</strong> Physics, Chemistry, Mathematics, Biology, Computer Science</p>
+                    <p><strong>Fee:</strong> ₹30,000/year</p>
+                </div>
+                <div class="course-card">
+                    <h3>Bachelor of Commerce (BCom)</h3>
+                    <p><strong>Duration:</strong> 3 Years</p>
+                    <p><strong>Subjects:</strong> Accounting, Finance, Business Management, Economics</p>
+                    <p><strong>Fee:</strong> ₹28,000/year</p>
+                </div>
+                <div class="course-card">
+                    <h3>Bachelor of Computer Applications (BCA)</h3>
+                    <p><strong>Duration:</strong> 3 Years</p>
+                    <p><strong>Subjects:</strong> Programming, Database, Web Development, Software Engineering</p>
+                    <p><strong>Fee:</strong> ₹35,000/year</p>
+                </div>
+                <div class="course-card">
+                    <h3>Master of Arts (MA)</h3>
+                    <p><strong>Duration:</strong> 2 Years</p>
+                    <p><strong>Specializations:</strong> English, Economics, Psychology</p>
+                    <p><strong>Fee:</strong> ₹30,000/year</p>
+                </div>
+                <div class="course-card">
+                    <h3>Master of Science (MSc)</h3>
+                    <p><strong>Duration:</strong> 2 Years</p>
+                    <p><strong>Specializations:</strong> Physics, Chemistry, Mathematics, IT</p>
+                    <p><strong>Fee:</strong> ₹35,000/year</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Admission Section -->
+    <div id="admission" class="section">
+        <section>
+            <h2>Admission Form</h2>
+            <div class="admission-form">
+                <div id="successMessage" class="success-message">
+                    ✓ Application submitted successfully! We will contact you soon.
+                </div>
+                <form id="admissionForm" onsubmit="submitForm(event)">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dob">Date of Birth *</label>
+                        <input type="date" id="dob" name="dob" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="course">Select Course *</label>
+                        <select id="course" name="course" required>
+                            <option value="">Choose a course</option>
+                            <option value="ba">Bachelor of Arts (BA)</option>
+                            <option value="bsc">Bachelor of Science (BSc)</option>
+                            <option value="bcom">Bachelor of Commerce (BCom)</option>
+                            <option value="bca">Bachelor of Computer Applications (BCA)</option>
+                            <option value="ma">Master of Arts (MA)</option>
+                            <option value="msc">Master of Science (MSc)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="qualification">Last Qualification *</label>
+                        <input type="text" id="qualification" name="qualification" placeholder="e.g., 12th Science" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="percentage">Percentage/CGPA *</label>
+                        <input type="text" id="percentage" name="percentage" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address *</label>
+                        <textarea id="address" name="address" required></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Submit Application</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- Gallery Section -->
+    <div id="gallery" class="section">
+        <section>
+            <h2>Campus Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">📚 Library</div>
+                <div class="gallery-item">🏫 Building</div>
+                <div class="gallery-item">🔬 Lab</div>
+                <div class="gallery-item">⚽ Sports</div>
+                <div class="gallery-item">🎭 Auditorium</div>
+                <div class="gallery-item">🍽️ Canteen</div>
+                <div class="gallery-item">🎓 Convocation</div>
+                <div class="gallery-item">🎉 Fest</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Faculty Section -->
+    <div id="faculty" class="section">
+        <section>
+            <h2>Our Faculty</h2>
+            <div class="faculty-grid">
+                <div class="faculty-card">
+                    <div class="faculty-img">👨‍🏫</div>
+                    <h3>Dr. Rajesh Patel</h3>
+                    <p><strong>Principal</strong></p>
+                    <p>Ph.D. in Education, 25 years experience</p>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-img">👩‍🏫</div>
+                    <h3>Prof. Priya Shah</h3>
+                    <p><strong>Head - Science Department</strong></p>
+                    <p>M.Sc., Ph.D. in Physics, 18 years experience</p>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-img">👨‍🏫</div>
+                    <h3>Dr. Amit Kumar</h3>
+                    <p><strong>Head - Commerce Department</strong></p>
+                    <p>Ph.D. in Commerce, 15 years experience</p>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-img">👩‍🏫</div>
+                    <h3>Prof. Sneha Desai</h3>
+                    <p><strong>Head - Arts Department</strong></p>
+                    <p>M.A., Ph.D. in English, 20 years experience</p>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-img">👨‍🏫</div>
+                    <h3>Prof. Karan Mehta</h3>
+                    <p><strong>Head - Computer Science</strong></p>
+                    <p>M.Tech in CS, 12 years experience</p>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-img">👩‍🏫</div>
+                    <h3>Dr. Anjali Sharma</h3>
+                    <p><strong>Associate Professor</strong></p>
+                    <p>Ph.D. in Psychology, 10 years experience</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Section -->
+    <div id="contact" class="section">
+        <section>
+            <h2>Contact Us</h2>
+            <div class="contact-info">
+                <div class="contact-card">
+                    <h3>📍 Address</h3>
+                    <p>Excel College Campus<br>
+                    Station Road, Jamnagar<br>
+                    Gujarat - 361001</p>
+                </div>
+                <div class="contact-card">
+                    <h3>📞 Phone</h3>
+                    <p>Office: +91 288 1234567<br>
+                    Admission: +91 288 7654321<br>
+                    Mobile: +91 98765 43210</p>
+                </div>
+                <div class="contact-card">
+                    <h3>📧 Email</h3>
+                    <p>info@excelcollege.edu<br>
+                    admission@excelcollege.edu<br>
+                    principal@excelcollege.edu</p>
+                </div>
+            </div>
+            <div style="margin-top: 3rem; text-align: center;">
+                <h3 style="margin-bottom: 1rem;">Office Hours</h3>
+                <p>Monday - Friday: 9:00 AM - 5:00 PM</p>
+                <p>Saturday: 9:00 AM - 1:00 PM</p>
+                <p>Sunday: Closed</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Excel College of Arts & Science. All rights reserved.</p>
+        <p>Affiliated to Gujarat University | NAAC Accredited</p>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Close mobile menu
+            document.getElementById('navLinks').classList.remove('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        function submitForm(event) {
+            event.preventDefault();
+            
+            // Show success message
+            document.getElementById('successMessage').classList.add('show');
+            
+            // Reset form
+            document.getElementById('admissionForm').reset();
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                document.getElementById('successMessage').classList.remove('show');
+            }, 5000);
+            
+            return false;
+        }
+    </script>
+</body>
+</html>
